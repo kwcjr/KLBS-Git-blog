@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Password and Passkey Management: How to Protect Your Accounts With Proton Pass</title>
+  <style>
+    body { margin: 0; background: #f8f7fc; color: #231e33; font: 1rem/1.65 system-ui, sans-serif; }
+    main { max-width: 48rem; margin: auto; padding: clamp(1rem, 5vw, 3rem); }
+    h1, h2 { line-height: 1.2; }
+    h1 { font-size: clamp(2rem, 5vw, 3.25rem); margin: 0 0 1.25rem; }
+    h2 { margin: 2.25rem 0 0.75rem; }
+    a { color: #5231a5; overflow-wrap: anywhere; }
+    table { width: 100%; border-collapse: collapse; background: #fff; }
+    th, td { border: 1px solid #ded9eb; padding: 0.65rem; text-align: left; vertical-align: top; }
+    thead { background: #ebe5fa; }
+    .tutorial th[scope="row"] { white-space: nowrap; }
+  </style>
+</head>
+<body>
+  <main>
+    <article>
+      <h1>Password and Passkey Management: How to Protect Your Accounts With Proton Pass</h1>
+      <p>A password leaked from an old shopping site can put your business email at risk if both accounts use the same login. And if someone takes over the inbox you use for password resets, the damage can spread to services where you did use a unique password. Protecting your accounts means securing both how you sign in and how you recover access.</p>
+
+      <h2>Why every account needs a unique password</h2>
+      <p>Attackers use a technique called <strong>credential stuffing</strong> to try leaked combinations of usernames and passwords on other services. A compromised shopping account can turn into a problem for your email, hosting dashboard, or payment account if those services share the same credentials. Small variations, such as changing the year at the end, are easy to guess. <a href="https://www.cisa.gov/sites/default/files/2023-12/ESF%20IDENTITY%20AND%20ACCESS%20MANAGEMENT%20RECOMMENDED%20BEST%20PRACTICES%20FOR%20ADMINISTRATORS%20PP-23-0248_508C.pdf">CISA guidance on identity and access management</a></p>
+      <p>A password manager makes a different password for every account practical. It generates long, random passwords, stores them in an encrypted vault, and fills them in when you sign in. Give the vault itself a long, unique passphrase and enable two-factor authentication (2FA) on the password manager account. Keep its recovery information somewhere you can reach if you lose access to the vault.</p>
+
+      <h2>What a passkey adds</h2>
+      <p>A passkey uses a pair of cryptographic keys. The website keeps the public key, and your device or password manager protects the private key. When you sign in, you typically approve the request with your fingerprint, face, or device PIN. A passkey is tied to the service it was registered with, which makes it resistant to fake sign-in pages. When a service still requires a password, use a unique generated password and turn on the strongest 2FA it offers. <a href="https://pages.nist.gov/800-63-4/sp800-63b.html">NIST authentication guidance</a></p>
+
+      <h2>How compromised hosting webmail can put 2FA and passkeys at risk</h2>
+      <p>If you use an address such as <strong><a href="mailto:you@yourcompany.com">you@yourcompany.com</a></strong> through your web host, that inbox may receive password reset links and security alerts for several services. If someone gains access to the mailbox, they can read the recovery messages sent there. Where a service sends sign-in codes to that same inbox, control of the mailbox also gives them access to those codes. <a href="https://pages.nist.gov/800-63-4/sp800-63b.html">NIST account recovery guidance</a></p>
+      <p>The risk depends on what each service allows during recovery. Some require a second proof of identity or an existing sign-in factor. Others may restore account access through a weaker recovery method. If an attacker regains access through that path and the service lets them change security settings, they may be able to remove a registered passkey or 2FA method, enroll their own, and lock you out. The existing passkey’s private key stays with the device or password manager that holds it. The vulnerable point is the service’s recovery policy. <a href="https://pages.nist.gov/800-63-4/sp800-63b.html">NIST account recovery and authenticator management guidance</a></p>
+      <p>Secure your <strong>mailbox, hosting dashboard, and domain registrar</strong> with separate credentials and the strongest sign-in protection each supports. For critical accounts, use an independently secured recovery address where supported. In particular, if your hosting dashboard can reset the mailbox, avoid making that same mailbox the dashboard’s only way back in. Save backup codes for critical services somewhere secure and accessible outside the account they recover.</p>
+      <p>If you suspect someone has accessed your webmail, contact your host from a trusted device. Change the mailbox password, revoke active sessions and app passwords where supported, and review forwarding rules, filters, and recovery settings. Then check linked accounts for unexpected resets, sign-ins, or changes to registered security methods. <a href="https://support.google.com/accounts/answer/6294825">Google’s compromised-account checklist illustrates what to look for</a></p>
+
+      <h2>What you get with Proton Pass Free</h2>
+      <p><a href="https://proton.me/pass">Proton Pass</a> is an end-to-end encrypted password manager with browser extensions, desktop apps, and mobile apps for iPhone, iPad, and Android. On a phone, you can set it as your autofill provider so you can pull up saved logins in supported apps and websites. <a href="https://proton.me/support/pass-setup-ios">iPhone and iPad setup</a> · <a href="https://proton.me/support/use-pass-android">Android guide</a></p>
+      <table>
+        <thead><tr><th scope="col">Free feature</th><th scope="col">What you can use it for</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Unlimited logins and device sync</th><td>Keep one personal vault available on your phone, laptop, and other devices.</td></tr>
+          <tr><th scope="row">Password generator and alerts</th><td>Create unique passwords and identify weak or reused ones.</td></tr>
+          <tr><th scope="row">Passkeys</th><td>Save and use passkeys for services that support them.</td></tr>
+          <tr><th scope="row">Credit card records, secure notes, and identities</th><td>Keep card details, private notes, and information you repeatedly enter on forms in the vault.</td></tr>
+          <tr><th scope="row">10 hide-my-email aliases</th><td>Give a website a forwarding address so you can receive its messages without handing out your primary address.</td></tr>
+          <tr><th scope="row">Up to three built-in 2FA entries</th><td>Generate authenticator codes for a limited number of logins. This is separate from enabling 2FA on your Proton account.</td></tr>
+        </tbody>
+      </table>
+      <p><a href="https://proton.me/pass/pricing">Proton Pass plan comparison</a> · <a href="https://proton.me/support/proton-pass-plans-explained">Proton Pass plan details</a></p>
+      <p><strong>Multiple devices and multiple users are different plan features.</strong> Proton Pass Free covers one person across unlimited devices. Proton lists vault sharing and expanded alias and authenticator features under Pass Plus, and offers separate family and business plans for multiple people. Pricing varies by provider. Bitwarden, for example, also offers free personal sync across unlimited devices and sells a family plan for group sharing. <a href="https://proton.me/pass/pricing">Proton Pass plans</a> · <a href="https://bitwarden.com/blog/an-introductory-guide-on-how-to-use-bitwarden-password-manager/">Bitwarden plan overview</a></p>
+
+      <h2>How to get started with Proton Pass</h2>
+      <p>Garrick Chow walks through the setup on the Kevin Stratvert YouTube channel. The timestamps below follow the tutorial, with the setup steps you can apply as you watch. <a href="https://youtu.be/Klnm4sKxE44?si=xVwrVZeGcX9n1p50">Watch How to Use Proton Pass</a></p>
+      <table class="tutorial">
+        <thead><tr><th scope="col">Time</th><th scope="col">What the tutorial covers</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">0:00–1:48</th><td>An introduction to the vault and what a password manager does.</td></tr>
+          <tr><th scope="row">1:48</th><td>Create a Proton account or sign in with one you already have.</td></tr>
+          <tr><th scope="row">2:25</th><td>Install the official browser extension and sign in.</td></tr>
+          <tr><th scope="row">3:55</th><td>Save an existing login when prompted, then use autofill the next time you sign in.</td></tr>
+          <tr><th scope="row">4:42</th><td>Generate and save a strong, unique password while creating an account or updating an old password.</td></tr>
+          <tr><th scope="row">5:33</th><td>Set a vault PIN and choose an auto-lock interval for the browser extension. On mobile, use the supported device lock settings.</td></tr>
+          <tr><th scope="row">7:17</th><td>Create a hide-my-email alias that forwards messages to your inbox.</td></tr>
+          <tr><th scope="row">9:18</th><td>Import saved logins from Chrome or Google Password Manager, Bitwarden, 1Password, or another supported source. If the export is unencrypted, remove the temporary file after confirming the import worked.</td></tr>
+          <tr><th scope="row">10:15–end</th><td>Review the free and paid plans and recap the setup.</td></tr>
+        </tbody>
+      </table>
+      <p>Start with the accounts that help you regain access to everything else. Secure your primary email, then your hosting dashboard and domain registrar. Replace any reused passwords on payment accounts and other services, and add passkeys wherever they’re supported. <a href="https://proton.me/pass">Get Proton Pass</a></p>
+    </article>
+  </main>
+</body>
+</html>
