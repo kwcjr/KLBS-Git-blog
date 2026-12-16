@@ -15,31 +15,102 @@
     th, td { border: 1px solid #ded9eb; padding: 0.65rem; text-align: left; vertical-align: top; }
     thead { background: #ebe5fa; }
     .tutorial th[scope="row"] { white-space: nowrap; }
+    .phishing-example { margin: 1.5rem 0; padding: clamp(1rem, 4vw, 1.75rem); border: 1px solid #ded9eb; border-radius: 1rem; background: #ebe5fa; }
+    .phishing-example figcaption { margin-bottom: 0.8rem; font-weight: 700; }
+    .example-email { padding: 1rem; border-radius: 0.65rem; background: #fff; }
+    .example-email p { margin: 0 0 0.65rem; overflow-wrap: anywhere; }
+    .example-email p:last-child { margin-bottom: 0; }
+    .example-email mark { background: #fff0c2; color: inherit; padding: 0.1em 0.2em; }
+    .example-payment { display: inline-block; padding: 0.35rem 0.65rem; border-radius: 0.35rem; background: #eee9f8; font-weight: 600; }
+    .phishing-example ol { margin-bottom: 0; padding-left: 1.4rem; }
+    .phishing-example li + li { margin-top: 0.35rem; }
+    .page-nav { padding: 1rem 1.25rem; margin-bottom: 1.5rem; border: 1px solid #ded9eb; border-radius: 0.75rem; background: #fff; }
+    .page-nav p { margin: 0; font-weight: 700; }
+    .page-nav ul { margin: 0.5rem 0 0; padding-left: 1.1rem; }
+    .page-nav li + li { margin-top: 0.35rem; }
+    h2[id] { scroll-margin-top: 1rem; }
+    .hero-photo { display: block; width: 100%; aspect-ratio: 2 / 1; object-fit: cover; border-radius: 1rem; }
+    .recovery-figure { margin: 1.5rem 0; }
+    .recovery-figure figcaption { margin-bottom: 0.6rem; font-weight: 700; }
+    .recovery-scale { display: flex; justify-content: space-between; gap: 1rem; margin-bottom: 0.75rem; padding-bottom: 0.45rem; border-bottom: 0.35rem solid transparent; border-image: linear-gradient(to right, #b42318, #e4a13a, #237348) 1; font-size: 0.875rem; font-weight: 700; }
+    .recovery-scale span:first-child { color: #942017; }
+    .recovery-scale span:last-child { color: #185c38; }
+    .recovery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 0.75rem; }
+    .recovery-path { padding: 1rem; border: 1px solid #e4aea9; border-radius: 0.75rem; background: #fff1ef; }
+    .recovery-path:last-child { border-color: #9cc9ad; background: #edf8f0; }
+    .recovery-path p { margin: 0.5rem 0 0; }
+    @media (min-width: 65rem) {
+      main { max-width: 64rem; display: grid; grid-template-columns: 14rem minmax(0, 48rem); gap: 2rem; align-items: start; }
+      .page-nav { position: sticky; top: 1rem; max-height: calc(100vh - 4rem); overflow: auto; }
+    }
   </style>
 </head>
 <body>
   <main>
+    <nav class="page-nav" aria-labelledby="page-nav-title">
+      <p id="page-nav-title">What’s on this page</p>
+      <ul>
+        <li><a href="#unique-passwords">Unique passwords</a></li>
+        <li><a href="#passkeys">Passkeys</a></li>
+        <li><a href="#webmail-recovery">Webmail and account recovery</a></li>
+        <li><a href="#proton-pass-free">Proton Pass Free</a></li>
+        <li><a href="#getting-started">Setup tutorial</a></li>
+      </ul>
+    </nav>
     <article>
       <h1>Password and Passkey Management: How to Protect Your Accounts With Proton Pass</h1>
+      <img class="hero-photo" src="passkey-desk.png" alt="A phone displaying a passkey prompt beside a laptop on a softly lit desk">
       <p>A password leaked from an old shopping site can put your business email at risk if both accounts use the same login. And if someone takes over the inbox you use for password resets, the damage can spread to services where you did use a unique password. Protecting your accounts means securing both how you sign in and how you recover access.</p>
 
-      <h2>Why every account needs a unique password</h2>
-      <p>Attackers use a technique called <strong>credential stuffing</strong> to try leaked combinations of usernames and passwords on other services. A compromised shopping account can turn into a problem for your email, hosting dashboard, or payment account if those services share the same credentials. Small variations, such as changing the year at the end, are easy to guess. <a href="https://www.cisa.gov/sites/default/files/2023-12/ESF%20IDENTITY%20AND%20ACCESS%20MANAGEMENT%20RECOMMENDED%20BEST%20PRACTICES%20FOR%20ADMINISTRATORS%20PP-23-0248_508C.pdf">CISA guidance on identity and access management</a></p>
+      <h2 id="unique-passwords">Why every account needs a unique password</h2>
+      <p>Attackers use a technique called <strong>credential stuffing</strong> to try leaked combinations of usernames and passwords on other services. A compromised shopping account can turn into a problem for your company email, accounting software, or payment account if those services share the same credentials. Small variations, such as changing the year at the end, are easy to guess. <a href="https://www.cisa.gov/sites/default/files/2023-12/ESF%20IDENTITY%20AND%20ACCESS%20MANAGEMENT%20RECOMMENDED%20BEST%20PRACTICES%20FOR%20ADMINISTRATORS%20PP-23-0248_508C.pdf">CISA guidance on identity and access management</a></p>
       <p>In just the past two years, generative AI has made it faster to produce convincing, personalized phishing messages at scale. Credential stuffing was already automated, but AI can also help attackers sort through leaked data and match it with public information, making it easier to identify which stolen logins are worth trying elsewhere. A unique password keeps a leak at one service from exposing the password you use at another. <a href="https://cloud.google.com/blog/topics/threat-intelligence/threat-actor-usage-of-ai-tools">Google Threat Intelligence reporting on AI-assisted attacks</a></p>
-      <p>Watch for emails that impersonate vendors you already pay. A fake hosting notice might say, “Your website is going down,” or claim, “Your credit card was declined due to insufficient funds.” The urgency is the point: nobody wants to see their site go offline, and that knee-jerk reaction can lead you to reply with sensitive information, pay a bogus invoice, or enter your real password on a fake sign-in page. Instead of replying or clicking the link, open the vendor’s dashboard from a bookmark or contact support using a number you already trust. <a href="https://consumer.ftc.gov/articles/how-recognize-avoid-phishing-scams">FTC guidance on recognizing phishing</a></p>
+      <p>Watch for emails that impersonate vendors you already pay. A fake hosting notice might say, “Your website is going down,” or claim, “Your credit card was declined due to insufficient funds.” The urgency is the point: nobody wants to see their site go offline, and that knee-jerk reaction can lead you to reply with sensitive information, pay a bogus invoice, or enter your real password on a fake sign-in page. Instead of replying or clicking the link, open the vendor’s official site from a bookmark or contact your managed hosting provider through your usual support channel. <a href="https://consumer.ftc.gov/articles/how-recognize-avoid-phishing-scams">FTC guidance on recognizing phishing</a></p>
+
+      <figure class="phishing-example">
+        <figcaption>Example phishing email (fictional)</figcaption>
+        <div class="example-email">
+          <p><strong>From:</strong> Example Hosting &lt;<mark>billing@example.invalid</mark>&gt; <sup>[1]</sup></p>
+          <p><strong>Subject:</strong> <mark>Your website is going down</mark> <sup>[2]</sup></p>
+          <p>Your card was declined. Make a payment now to avoid suspension.</p>
+          <p><span class="example-payment">Update payment</span> <sup>[3]</sup></p>
+        </div>
+        <ol>
+          <li><strong>Check the sender:</strong> The display name is familiar, but the address doesn’t match the vendor’s usual domain.</li>
+          <li><strong>Notice the pressure:</strong> The threat of downtime is meant to make you act before you verify.</li>
+          <li><strong>Skip the button:</strong> Contact your managed hosting provider through your usual support channel to verify the notice.</li>
+        </ol>
+      </figure>
 
       <p>A password manager makes a different password for every account practical. It generates long, random passwords, stores them in an encrypted vault, and fills them in when you sign in. Give the vault itself a long, unique passphrase and enable two-factor authentication (2FA) on the password manager account. Keep its recovery information somewhere you can reach if you lose access to the vault.</p>
 
-      <h2>What a passkey adds</h2>
+      <h2 id="passkeys">What a passkey adds</h2>
       <p>A passkey uses a pair of cryptographic keys. The website keeps the public key, and your device or password manager protects the private key. When you sign in, you typically approve the request with your fingerprint, face, or device PIN. A passkey is tied to the service it was registered with, which makes it resistant to fake sign-in pages. When a service still requires a password, use a unique generated password and turn on the strongest 2FA it offers. <a href="https://pages.nist.gov/800-63-4/sp800-63b.html">NIST authentication guidance</a></p>
 
-      <h2>How compromised hosting webmail can put 2FA and passkeys at risk</h2>
-      <p>If you use an address such as <strong><a href="mailto:you@yourcompany.com">you@yourcompany.com</a></strong> through your web host, that inbox may receive password reset links and security alerts for several services. If someone gains access to the mailbox, they can read the recovery messages sent there. Where a service sends sign-in codes to that same inbox, control of the mailbox also gives them access to those codes. <a href="https://pages.nist.gov/800-63-4/sp800-63b.html">NIST account recovery guidance</a></p>
+      <h2 id="webmail-recovery">How compromised company email can put 2FA and passkeys at risk</h2>
+      <p>If you use an address such as <strong><a href="mailto:you@yourcompany.com">you@yourcompany.com</a></strong> for work, that inbox may receive password reset links and security alerts for several services. If someone gains access to the mailbox, they can read the recovery messages sent there. Where a service sends sign-in codes to that same inbox, control of the mailbox also gives them access to those codes. <a href="https://pages.nist.gov/800-63-4/sp800-63b.html">NIST account recovery guidance</a></p>
       <p>The risk depends on what each service allows during recovery. Some require a second proof of identity or an existing sign-in factor. Others may restore account access through a weaker recovery method. If an attacker regains access through that path and the service lets them change security settings, they may be able to remove a registered passkey or 2FA method, enroll their own, and lock you out. The existing passkey’s private key stays with the device or password manager that holds it. The vulnerable point is the service’s recovery policy. <a href="https://pages.nist.gov/800-63-4/sp800-63b.html">NIST account recovery and authenticator management guidance</a></p>
-      <p>Secure your <strong>mailbox, hosting dashboard, and domain registrar</strong> with separate credentials and the strongest sign-in protection each supports. For critical accounts, use an independently secured recovery address where supported. <a href="https://proton.me/mail">Proton Mail</a> is one option: use a separate <strong>@proton.me</strong> address rather than one on your company domain, enable 2FA on the Proton account, and keep its recovery information somewhere you can access without relying on your hosting webmail. In particular, if your hosting dashboard can reset the mailbox, avoid making that same mailbox the dashboard’s only way back in. Save backup codes for critical services somewhere secure and accessible outside the account they recover.</p>
-      <p>If you suspect someone has accessed your webmail, contact your host from a trusted device. Change the mailbox password, revoke active sessions and app passwords where supported, and review forwarding rules, filters, and recovery settings. Then check linked accounts for unexpected resets, sign-ins, or changes to registered security methods. <a href="https://support.google.com/accounts/answer/6294825">Google’s compromised-account checklist illustrates what to look for</a></p>
+      <p>If your managed hosting provider follows good security practices and handles hosting administration, you generally do not need to manage or secure the hosting account yourself. Focus on the <strong>company accounts you control</strong>, such as email, accounting software, and payment services. Use separate credentials and the strongest sign-in protection each supports. For critical accounts, use an independently secured recovery address where supported. <a href="https://proton.me/mail">Proton Mail</a> is one option: use a separate <strong>@proton.me</strong> address rather than one on your company domain, enable 2FA on the Proton account, and keep its recovery information somewhere you can access without relying on company email. Avoid making company email the only way back into other critical accounts. Save backup codes for critical services somewhere secure and accessible outside the account they recover.</p>
+      <p>If you suspect someone has accessed your webmail, contact your email administrator or managed service provider from a trusted device. Change the mailbox password, revoke active sessions and app passwords where supported, and review forwarding rules, filters, and recovery settings. Then check linked accounts for unexpected resets, sign-ins, or changes to registered security methods. <a href="https://support.google.com/accounts/answer/6294825">Google’s compromised-account checklist illustrates what to look for</a></p>
 
-      <h2>What you get with Proton Pass Free</h2>
+      <figure class="recovery-figure">
+        <figcaption>Where do your company account password resets go?</figcaption>
+        <div class="recovery-scale" aria-hidden="true"><span>Higher risk</span><span>Lower risk</span></div>
+        <div class="recovery-grid">
+          <div class="recovery-path">
+            <strong>Bad: One inbox for every reset</strong>
+            <p>Company account reset → company email only</p>
+            <p>If that inbox is compromised, reset links for other company accounts are exposed.</p>
+          </div>
+          <div class="recovery-path">
+            <strong>Good: Independent recovery</strong>
+            <p>Company account reset → separate Proton Mail inbox</p>
+            <p>Proton Mail recovery → information stored outside company email</p>
+          </div>
+        </div>
+      </figure>
+
+      <h2 id="proton-pass-free">What you get with Proton Pass Free</h2>
       <p><a href="https://proton.me/pass">Proton Pass</a> is an end-to-end encrypted password manager with browser extensions, desktop apps, and mobile apps for iPhone, iPad, and Android. On a phone, you can set it as your autofill provider so you can pull up saved logins in supported apps and websites. <a href="https://proton.me/support/pass-setup-ios">iPhone and iPad setup</a> · <a href="https://proton.me/support/use-pass-android">Android guide</a></p>
       <table>
         <thead><tr><th scope="col">Free feature</th><th scope="col">What you can use it for</th></tr></thead>
@@ -55,7 +126,7 @@
       <p><a href="https://proton.me/pass/pricing">Proton Pass plan comparison</a> · <a href="https://proton.me/support/proton-pass-plans-explained">Proton Pass plan details</a></p>
       <p><strong>Multiple devices and multiple users are different plan features.</strong> Proton Pass Free covers one person across unlimited devices. Proton lists vault sharing and expanded alias and authenticator features under Pass Plus, and offers separate family and business plans for multiple people. Pricing varies by provider. Bitwarden, for example, also offers free personal sync across unlimited devices and sells a family plan for group sharing. <a href="https://proton.me/pass/pricing">Proton Pass plans</a> · <a href="https://bitwarden.com/blog/an-introductory-guide-on-how-to-use-bitwarden-password-manager/">Bitwarden plan overview</a></p>
 
-      <h2>How to get started with Proton Pass</h2>
+      <h2 id="getting-started">How to get started with Proton Pass</h2>
       <p>Garrick Chow walks through the setup on the Kevin Stratvert YouTube channel. The timestamps below follow the tutorial, with the setup steps you can apply as you watch. <a href="https://youtu.be/Klnm4sKxE44?si=xVwrVZeGcX9n1p50">Watch How to Use Proton Pass</a></p>
       <table class="tutorial">
         <thead><tr><th scope="col">Time</th><th scope="col">What the tutorial covers</th></tr></thead>
@@ -71,7 +142,7 @@
           <tr><th scope="row">10:15–end</th><td>Review the free and paid plans and recap the setup.</td></tr>
         </tbody>
       </table>
-      <p>Start with the accounts that help you regain access to everything else. Secure your primary email, then your hosting dashboard and domain registrar. Replace any reused passwords on payment accounts and other services, and add passkeys wherever they’re supported. <a href="https://proton.me/pass">Get Proton Pass</a></p>
+      <p>Start with the accounts that help you regain access to everything else. Secure your company email first, then your accounting, payment, and other critical business accounts. Replace any reused passwords on payment accounts and other services, and add passkeys wherever they’re supported. <a href="https://proton.me/pass">Get Proton Pass</a></p>
     </article>
   </main>
 </body>
