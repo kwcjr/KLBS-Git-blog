@@ -39,6 +39,7 @@
     .recovery-path { padding: 1rem; border: 1px solid #e4aea9; border-radius: 0.75rem; background: #fff1ef; }
     .recovery-path:last-child { border-color: #9cc9ad; background: #edf8f0; }
     .recovery-path p { margin: 0.5rem 0 0; }
+    .recovery-illustration { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; margin-bottom: 0.75rem; border-radius: 0.5rem; }
     @media (min-width: 65rem) {
       main { max-width: 64rem; display: grid; grid-template-columns: 14rem minmax(0, 48rem); gap: 2rem; align-items: start; }
       .page-nav { position: sticky; top: 1rem; max-height: calc(100vh - 4rem); overflow: auto; }
@@ -109,14 +110,23 @@
         <div class="recovery-scale" aria-hidden="true"><span>Higher risk</span><span>Lower risk</span></div>
         <div class="recovery-grid">
           <div class="recovery-path">
-            <strong>Bad: One inbox for every reset</strong>
+            <img class="recovery-illustration" src="cheeto-door-latch.png" loading="lazy" alt="A cartoon cheese puff struggling to hold a door latch shut">
+            <strong>Bad: Password resets go to your everyday work inbox</strong>
             <p>Company account reset → company email only</p>
             <p>If that inbox is compromised, reset links for other company accounts are exposed.</p>
+            <p><strong>What’s missing:</strong></p>
+            <ul>
+              <li>A separate recovery inbox for critical company accounts.</li>
+              <li>Two-factor authentication on that recovery inbox.</li>
+              <li>Backup codes and recovery information you can access without company email.</li>
+            </ul>
           </div>
           <div class="recovery-path">
-            <strong>Good: Independent recovery</strong>
-            <p>Company account reset → separate <a href="https://pr.tn/ref/BBKFY14F">Proton Mail inbox</a></p>
-            <p>Proton Mail recovery → information stored outside company email</p>
+            <img class="recovery-illustration" src="secure-vault-mascot.png" loading="lazy" alt="A sturdy cartoon steel safe giving a thumbs-up">
+            <strong>Good: Password resets go to a separate, secured inbox</strong>
+            <p>Company account reset → separate, secured <a href="https://pr.tn/ref/BBKFY14F">Proton Mail inbox</a> or Gmail inbox</p>
+            <p>Recovery inbox → enable 2FA and store its recovery information outside company email</p>
+            <p>Use a secure note in <a href="https://pr.tn/ref/BBKFY14F">Proton Pass</a> for Gmail backup codes. If you use Proton Mail and Proton Pass with the same account, keep a printed copy of that account’s recovery information in a <strong>locked drawer or, preferably, a SAFE</strong>, so you can access it even if you’re locked out of the vault.</p>
           </div>
         </div>
       </figure>
